@@ -7,12 +7,15 @@ Steps to manually configure Varnish:
 1. Ensure system is updated.
 2. Allow port 80 in the firewall, Varnish needs to run on port 80.
 3. Install the Varnish package.
-4. Start and enable the Varnish service.
-5. In the file /usr/lib/systemd/system/varnish.service you will find a line - " ExecStart=/usr/sbin/varnishd -a :6081 -f /etc/varnish/default.vcl -s malloc,256m"
+4. Port 90
+5. Start and enable the Varnish service.
+6. In the file /usr/lib/systemd/system/varnish.service you will find a line - " ExecStart=/usr/sbin/varnishd -a :6081 -f /etc/varnish/default.vcl -s malloc,256m"
 Replace this line with " ExecStart=/usr/sbin/varnishd -a :80 -f /etc/varnish/default.vcl -s malloc,256m " 
-6.  Perform a daemon-reload for the new service to be read.
-7.  Copy the new default.vcl to /etc/varnish/default.vcl. Edit your webserver IP in the backend default section.
-8.  Restart the service.
+7.  Perform a daemon-reload for the new service to be read.
+
+8.  
+9.  Copy the new default.vcl to /etc/varnish/default.vcl. Edit your webserver IP in the backend default section.
+10.  Restart the service.
 
 Navigating to the Varnish webserver should redirect you to your webserver. If you open the page console using a browser and check the properties, the 
 request will be shown as delivered using Varnish Cache.
